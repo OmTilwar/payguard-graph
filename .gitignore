@@ -1,0 +1,18 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Raw external datasets (download from Kaggle; do not commit)
+data/raw/*.csv
+data/raw/*.parquet
+data/raw/*.zip
+
+# Local artifacts & envs
+.env
+.venv/
+artifacts/checkpoints/*.pt

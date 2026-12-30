@@ -1,0 +1,514 @@
+{
+  "data_source": "ieee_cis_subset (50000 rows)",
+  "seed": 42,
+  "dataset_summary": {
+    "total_txns": 50000,
+    "fraud_rate": 0.0271,
+    "train_txns": 32500,
+    "val_txns": 7500,
+    "test_txns": 10000,
+    "test_positives": 228,
+    "graph_nodes": 22589,
+    "graph_edges": 63293,
+    "case_memos": 0
+  },
+  "models": {
+    "tabular_mlp": {
+      "pr_auc": 0.0693,
+      "roc_auc": 0.7504,
+      "recall_at_1pct_fpr": 0.0439,
+      "threshold_at_1pct_fpr": 0.8619,
+      "recall_at_5pct_fpr": 0.1974,
+      "threshold_at_5pct_fpr": 0.5676,
+      "ece": 0.081,
+      "brier": 0.0565,
+      "temperature": 0.4
+    },
+    "graphsage": {
+      "pr_auc": 0.1301,
+      "roc_auc": 0.7805,
+      "recall_at_1pct_fpr": 0.1316,
+      "threshold_at_1pct_fpr": 0.9514,
+      "recall_at_5pct_fpr": 0.3728,
+      "threshold_at_5pct_fpr": 0.6823,
+      "ece": 0.1136,
+      "brier": 0.0709,
+      "temperature": 0.6
+    },
+    "delta_pr_auc": 0.0608,
+    "delta_recall_at_1pct_fpr": 0.0877
+  },
+  "fairness": {
+    "target_fpr": 0.03,
+    "global_threshold": 0.7957,
+    "group_thresholds": {
+      "enterprise": 0.9119,
+      "micro": 0.8079,
+      "mid": 0.746
+    },
+    "before_global_threshold": {
+      "enterprise": {
+        "count": 1161,
+        "positives": 46,
+        "tpr": 0.3043,
+        "fpr": 0.052
+      },
+      "micro": {
+        "count": 2899,
+        "positives": 69,
+        "tpr": 0.3478,
+        "fpr": 0.0364
+      },
+      "mid": {
+        "count": 5940,
+        "positives": 113,
+        "tpr": 0.3097,
+        "fpr": 0.0247
+      }
+    },
+    "after_group_calibration": {
+      "enterprise": {
+        "count": 1161,
+        "positives": 46,
+        "tpr": 0.1522,
+        "fpr": 0.026
+      },
+      "micro": {
+        "count": 2899,
+        "positives": 69,
+        "tpr": 0.3333,
+        "fpr": 0.0346
+      },
+      "mid": {
+        "count": 5940,
+        "positives": 113,
+        "tpr": 0.3274,
+        "fpr": 0.0326
+      }
+    },
+    "fpr_gap_before": 0.0273,
+    "fpr_gap_after": 0.0086,
+    "tpr_gap_before": 0.0435,
+    "tpr_gap_after": 0.1811
+  },
+  "graphrag": {
+    "skipped": true,
+    "reason": "No investigation memos provided for external CSV."
+  },
+  "agent_investigation_audit": {
+    "n_investigated_top_risk": 40,
+    "grounding_pass_rate": 1.0,
+    "ungrounded_id_count": 0,
+    "sample_report": {
+      "txn_id": "ieee_3031433",
+      "risk_band": "high",
+      "fraud_probability": 0.9991,
+      "recommended_action": "HOLD_AND_ESCALATE",
+      "summary": "Transaction ieee_3031433 (account acct_753026, merchant mcht_268379, device dev_865865) scored 0.9991 (high risk) with 6 account txns in prior 24h. Shared device dev_055266 links 860 accounts (acct_001910, acct_004116, acct_005730).",
+      "cited_ids": [
+        "acct_001910",
+        "acct_004116",
+        "acct_005730",
+        "acct_753026",
+        "dev_055266",
+        "dev_865865",
+        "mcht_268379"
+      ],
+      "evidence": {
+        "score": {
+          "txn_id": "ieee_3031433",
+          "fraud_probability": 0.9991,
+          "risk_band": "high"
+        },
+        "sql_velocity": {
+          "account_id": "acct_753026",
+          "as_of_hour": 294,
+          "total_txns": 41,
+          "txns_24h": 6,
+          "txns_7d": 27,
+          "avg_amount": 152.42,
+          "distinct_devices": 18,
+          "distinct_merchants": 28,
+          "recent_txns": [
+            {
+              "txn_id": "ieee_3031451",
+              "ts_hour": 294,
+              "merchant_id": "mcht_187932",
+              "device_id": "dev_865865",
+              "amount": 450.0
+            },
+            {
+              "txn_id": "ieee_3031439",
+              "ts_hour": 294,
+              "merchant_id": "mcht_268379",
+              "device_id": "dev_865865",
+              "amount": 450.0
+            },
+            {
+              "txn_id": "ieee_3031438",
+              "ts_hour": 294,
+              "merchant_id": "mcht_268379",
+              "device_id": "dev_865865",
+              "amount": 450.0
+            },
+            {
+              "txn_id": "ieee_3031433",
+              "ts_hour": 294,
+              "merchant_id": "mcht_268379",
+              "device_id": "dev_865865",
+              "amount": 450.0
+            },
+            {
+              "txn_id": "ieee_3030768",
+              "ts_hour": 289,
+              "merchant_id": "mcht_934814",
+              "device_id": "dev_865865",
+              "amount": 50.0
+            }
+          ]
+        },
+        "graph_neighborhood": {
+          "seed_entities": [
+            "acct_753026",
+            "mcht_268379",
+            "dev_865865"
+          ],
+          "discovered_entities": [
+            "acct_753026",
+            "dev_026132",
+            "dev_055266",
+            "dev_078935",
+            "dev_120283",
+            "dev_191340",
+            "dev_312373",
+            "dev_480381",
+            "dev_487298",
+            "dev_558460",
+            "dev_606455",
+            "dev_615381",
+            "dev_659356",
+            "dev_750129",
+            "dev_768411",
+            "dev_769533",
+            "dev_780998",
+            "dev_785987",
+            "dev_865865",
+            "dev_901082",
+            "dev_949957",
+            "dev_954524",
+            "dev_986662",
+            "mcht_007121",
+            "mcht_268379"
+          ],
+          "node_count": 25,
+          "edge_count": 55,
+          "shared_devices": [
+            {
+              "device_id": "dev_055266",
+              "linked_account_count": 860,
+              "linked_accounts": [
+                "acct_001910",
+                "acct_004116",
+                "acct_005730",
+                "acct_006008",
+                "acct_007111",
+                "acct_007533",
+                "acct_011274",
+                "acct_011734"
+              ]
+            },
+            {
+              "device_id": "dev_312373",
+              "linked_account_count": 4,
+              "linked_accounts": [
+                "acct_126969",
+                "acct_644819",
+                "acct_753026",
+                "acct_919470"
+              ]
+            },
+            {
+              "device_id": "dev_659356",
+              "linked_account_count": 114,
+              "linked_accounts": [
+                "acct_017465",
+                "acct_027221",
+                "acct_028822",
+                "acct_042974",
+                "acct_052347",
+                "acct_054471",
+                "acct_063945",
+                "acct_068187"
+              ]
+            },
+            {
+              "device_id": "dev_750129",
+              "linked_account_count": 2,
+              "linked_accounts": [
+                "acct_677677",
+                "acct_753026"
+              ]
+            },
+            {
+              "device_id": "dev_768411",
+              "linked_account_count": 641,
+              "linked_accounts": [
+                "acct_000963",
+                "acct_005013",
+                "acct_005980",
+                "acct_006088",
+                "acct_006829",
+                "acct_011274",
+                "acct_011734",
+                "acct_012852"
+              ]
+            },
+            {
+              "device_id": "dev_769533",
+              "linked_account_count": 6,
+              "linked_accounts": [
+                "acct_275047",
+                "acct_657191",
+                "acct_682223",
+                "acct_753026",
+                "acct_768083",
+                "acct_903430"
+              ]
+            },
+            {
+              "device_id": "dev_865865",
+              "linked_account_count": 1547,
+              "linked_accounts": [
+                "acct_000497",
+                "acct_000528",
+                "acct_000530",
+                "acct_000963",
+                "acct_001200",
+                "acct_001786",
+                "acct_002607",
+                "acct_002656"
+              ]
+            },
+            {
+              "device_id": "dev_986662",
+              "linked_account_count": 506,
+              "linked_accounts": [
+                "acct_000528",
+                "acct_000530",
+                "acct_002975",
+                "acct_006829",
+                "acct_012978",
+                "acct_013135",
+                "acct_014547",
+                "acct_017465"
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "acct_753026",
+              "target": "dev_026132",
+              "relation": "used_device",
+              "weight": 3,
+              "sample_txn_ids": [
+                "ieee_3016268",
+                "ieee_3018821",
+                "ieee_3025316"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_055266",
+              "relation": "used_device",
+              "weight": 7,
+              "sample_txn_ids": [
+                "ieee_2992880",
+                "ieee_2998304",
+                "ieee_2998312"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_078935",
+              "relation": "used_device",
+              "weight": 1,
+              "sample_txn_ids": [
+                "ieee_3031620"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_120283",
+              "relation": "used_device",
+              "weight": 2,
+              "sample_txn_ids": [
+                "ieee_3021051",
+                "ieee_3021076"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_191340",
+              "relation": "used_device",
+              "weight": 1,
+              "sample_txn_ids": [
+                "ieee_3009005"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_312373",
+              "relation": "used_device",
+              "weight": 1,
+              "sample_txn_ids": [
+                "ieee_3001584"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_480381",
+              "relation": "used_device",
+              "weight": 1,
+              "sample_txn_ids": [
+                "ieee_3002535"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_487298",
+              "relation": "used_device",
+              "weight": 1,
+              "sample_txn_ids": [
+                "ieee_3034799"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_558460",
+              "relation": "used_device",
+              "weight": 1,
+              "sample_txn_ids": [
+                "ieee_3004733"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_606455",
+              "relation": "used_device",
+              "weight": 1,
+              "sample_txn_ids": [
+                "ieee_3002938"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_615381",
+              "relation": "used_device",
+              "weight": 1,
+              "sample_txn_ids": [
+                "ieee_3018916"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_659356",
+              "relation": "used_device",
+              "weight": 1,
+              "sample_txn_ids": [
+                "ieee_3002197"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_750129",
+              "relation": "used_device",
+              "weight": 3,
+              "sample_txn_ids": [
+                "ieee_2996116",
+                "ieee_3001834",
+                "ieee_3010084"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_768411",
+              "relation": "used_device",
+              "weight": 2,
+              "sample_txn_ids": [
+                "ieee_3008413",
+                "ieee_3023830"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_769533",
+              "relation": "used_device",
+              "weight": 1,
+              "sample_txn_ids": [
+                "ieee_3001445"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_780998",
+              "relation": "used_device",
+              "weight": 1,
+              "sample_txn_ids": [
+                "ieee_3010186"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_785987",
+              "relation": "used_device",
+              "weight": 1,
+              "sample_txn_ids": [
+                "ieee_3011477"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_865865",
+              "relation": "used_device",
+              "weight": 9,
+              "sample_txn_ids": [
+                "ieee_3005256",
+                "ieee_3016899",
+                "ieee_3016909"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_901082",
+              "relation": "used_device",
+              "weight": 1,
+              "sample_txn_ids": [
+                "ieee_3033748"
+              ]
+            },
+            {
+              "source": "acct_753026",
+              "target": "dev_949957",
+              "relation": "used_device",
+              "weight": 2,
+              "sample_txn_ids": [
+                "ieee_2995740",
+                "ieee_3008962"
+              ]
+            }
+          ]
+        },
+        "policy_evidence": {
+          "hits": [],
+          "expanded_entity_count": 35
+        }
+      },
+      "grounding_passed": true,
+      "ungrounded_ids": []
+    }
+  },
+  "plots": [
+    "artifacts_ieee\\plots\\model_ablation.png",
+    "artifacts_ieee\\plots\\fairness_fpr.png"
+  ]
+}

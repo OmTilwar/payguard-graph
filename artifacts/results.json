@@ -1,0 +1,474 @@
+{
+  "data_source": "synthetic_heterogeneous_benchmark",
+  "seed": 42,
+  "dataset_summary": {
+    "total_txns": 5616,
+    "fraud_rate": 0.0741,
+    "train_txns": 3650,
+    "val_txns": 842,
+    "test_txns": 1124,
+    "test_positives": 121,
+    "graph_nodes": 758,
+    "graph_edges": 10385,
+    "case_memos": 36
+  },
+  "models": {
+    "tabular_mlp": {
+      "pr_auc": 0.9859,
+      "roc_auc": 0.9984,
+      "recall_at_1pct_fpr": 0.9752,
+      "threshold_at_1pct_fpr": 0.7015,
+      "recall_at_5pct_fpr": 1.0,
+      "threshold_at_5pct_fpr": 0.0903,
+      "ece": 0.0186,
+      "brier": 0.0127,
+      "temperature": 1.65
+    },
+    "graphsage": {
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "recall_at_1pct_fpr": 1.0,
+      "threshold_at_1pct_fpr": 0.0286,
+      "recall_at_5pct_fpr": 1.0,
+      "threshold_at_5pct_fpr": 0.0003,
+      "ece": 0.0018,
+      "brier": 0.0002,
+      "temperature": 1.4
+    },
+    "delta_pr_auc": 0.0141,
+    "delta_recall_at_1pct_fpr": 0.0248
+  },
+  "fairness": {
+    "target_fpr": 0.03,
+    "global_threshold": 0.0037,
+    "group_thresholds": {
+      "enterprise": 0.0064,
+      "micro": 0.0055,
+      "mid": 0.0002
+    },
+    "before_global_threshold": {
+      "enterprise": {
+        "count": 202,
+        "positives": 16,
+        "tpr": 1.0,
+        "fpr": 0.0161
+      },
+      "micro": {
+        "count": 517,
+        "positives": 46,
+        "tpr": 1.0,
+        "fpr": 0.0276
+      },
+      "mid": {
+        "count": 405,
+        "positives": 59,
+        "tpr": 1.0,
+        "fpr": 0.0202
+      }
+    },
+    "after_group_calibration": {
+      "enterprise": {
+        "count": 202,
+        "positives": 16,
+        "tpr": 1.0,
+        "fpr": 0.0161
+      },
+      "micro": {
+        "count": 517,
+        "positives": 46,
+        "tpr": 1.0,
+        "fpr": 0.0234
+      },
+      "mid": {
+        "count": 405,
+        "positives": 59,
+        "tpr": 1.0,
+        "fpr": 0.0578
+      }
+    },
+    "fpr_gap_before": 0.0115,
+    "fpr_gap_after": 0.0417,
+    "tpr_gap_before": 0.0,
+    "tpr_gap_after": 0.0
+  },
+  "graphrag": {
+    "dense_tfidf": {
+      "n_queries": 36,
+      "recall_at_1": 0.9167,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.9583
+    },
+    "graphrag_2hop": {
+      "n_queries": 36,
+      "recall_at_1": 0.9444,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "mrr": 0.9722
+    },
+    "delta_recall_at_5_pts": 0.0,
+    "delta_mrr": 0.0139
+  },
+  "agent_investigation_audit": {
+    "n_investigated_top_risk": 40,
+    "grounding_pass_rate": 1.0,
+    "ungrounded_id_count": 0,
+    "sample_report": {
+      "txn_id": "txn_005555",
+      "risk_band": "high",
+      "fraud_probability": 1.0,
+      "recommended_action": "HOLD_AND_ESCALATE",
+      "summary": "Transaction txn_005555 (account acct_0300, merchant mcht_042, device dev_0000) scored 1.0000 (high risk) with 10 account txns in prior 24h. Shared device dev_0000 links 3 accounts (acct_0000, acct_0115, acct_0300). Closest linked memo: case_vel_06 \u2014 POLICY-VEL-01: Hold rapid-fire authorization bursts (>=5 txns/4h on new device) for automated risk review.",
+      "cited_ids": [
+        "acct_0000",
+        "acct_0115",
+        "acct_0300",
+        "case_vel_06",
+        "dev_0000",
+        "mcht_042",
+        "txn_005555"
+      ],
+      "evidence": {
+        "score": {
+          "txn_id": "txn_005555",
+          "fraud_probability": 1.0,
+          "risk_band": "high"
+        },
+        "sql_velocity": {
+          "account_id": "acct_0300",
+          "as_of_hour": 1358,
+          "total_txns": 22,
+          "txns_24h": 10,
+          "txns_7d": 11,
+          "avg_amount": 195.34,
+          "distinct_devices": 2,
+          "distinct_merchants": 13,
+          "recent_txns": [
+            {
+              "txn_id": "txn_005555",
+              "ts_hour": 1358,
+              "merchant_id": "mcht_042",
+              "device_id": "dev_0000",
+              "amount": 4.28
+            },
+            {
+              "txn_id": "txn_005558",
+              "ts_hour": 1357,
+              "merchant_id": "mcht_042",
+              "device_id": "dev_0000",
+              "amount": 462.86
+            },
+            {
+              "txn_id": "txn_005557",
+              "ts_hour": 1357,
+              "merchant_id": "mcht_042",
+              "device_id": "dev_0000",
+              "amount": 290.01
+            },
+            {
+              "txn_id": "txn_005553",
+              "ts_hour": 1357,
+              "merchant_id": "mcht_042",
+              "device_id": "dev_0000",
+              "amount": 1.12
+            },
+            {
+              "txn_id": "txn_005556",
+              "ts_hour": 1356,
+              "merchant_id": "mcht_042",
+              "device_id": "dev_0000",
+              "amount": 2.35
+            }
+          ]
+        },
+        "graph_neighborhood": {
+          "seed_entities": [
+            "acct_0300",
+            "mcht_042",
+            "dev_0000"
+          ],
+          "discovered_entities": [
+            "acct_0000",
+            "acct_0004",
+            "acct_0008",
+            "acct_0013",
+            "acct_0015",
+            "acct_0018",
+            "acct_0022",
+            "acct_0033",
+            "acct_0047",
+            "acct_0300",
+            "dev_0000",
+            "dev_0300",
+            "mcht_013",
+            "mcht_025",
+            "mcht_039",
+            "mcht_041",
+            "mcht_042",
+            "mcht_047",
+            "mcht_048",
+            "mcht_055",
+            "mcht_058",
+            "mcht_064",
+            "mcht_077",
+            "mcht_079",
+            "mcht_084"
+          ],
+          "node_count": 25,
+          "edge_count": 126,
+          "shared_devices": [
+            {
+              "device_id": "dev_0000",
+              "linked_account_count": 3,
+              "linked_accounts": [
+                "acct_0000",
+                "acct_0115",
+                "acct_0300"
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "source": "acct_0300",
+              "target": "dev_0000",
+              "relation": "used_device",
+              "weight": 9,
+              "sample_txn_ids": [
+                "txn_005551",
+                "txn_005550",
+                "txn_005552"
+              ]
+            },
+            {
+              "source": "acct_0300",
+              "target": "dev_0300",
+              "relation": "used_device",
+              "weight": 13,
+              "sample_txn_ids": [
+                "txn_001105",
+                "txn_001781",
+                "txn_001622"
+              ]
+            },
+            {
+              "source": "acct_0300",
+              "target": "mcht_013",
+              "relation": "transacted_at",
+              "weight": 1,
+              "sample_txn_ids": [
+                "txn_004125"
+              ]
+            },
+            {
+              "source": "acct_0300",
+              "target": "mcht_025",
+              "relation": "transacted_at",
+              "weight": 1,
+              "sample_txn_ids": [
+                "txn_001150"
+              ]
+            },
+            {
+              "source": "acct_0300",
+              "target": "mcht_039",
+              "relation": "transacted_at",
+              "weight": 1,
+              "sample_txn_ids": [
+                "txn_001680"
+              ]
+            },
+            {
+              "source": "acct_0300",
+              "target": "mcht_041",
+              "relation": "transacted_at",
+              "weight": 1,
+              "sample_txn_ids": [
+                "txn_004158"
+              ]
+            },
+            {
+              "source": "acct_0300",
+              "target": "mcht_042",
+              "relation": "transacted_at",
+              "weight": 9,
+              "sample_txn_ids": [
+                "txn_005551",
+                "txn_005550",
+                "txn_005552"
+              ]
+            },
+            {
+              "source": "acct_0300",
+              "target": "mcht_047",
+              "relation": "transacted_at",
+              "weight": 1,
+              "sample_txn_ids": [
+                "txn_003262"
+              ]
+            },
+            {
+              "source": "acct_0300",
+              "target": "mcht_048",
+              "relation": "transacted_at",
+              "weight": 1,
+              "sample_txn_ids": [
+                "txn_001622"
+              ]
+            },
+            {
+              "source": "acct_0300",
+              "target": "mcht_055",
+              "relation": "transacted_at",
+              "weight": 1,
+              "sample_txn_ids": [
+                "txn_004987"
+              ]
+            },
+            {
+              "source": "acct_0300",
+              "target": "mcht_058",
+              "relation": "transacted_at",
+              "weight": 2,
+              "sample_txn_ids": [
+                "txn_000992",
+                "txn_002290"
+              ]
+            },
+            {
+              "source": "acct_0300",
+              "target": "mcht_064",
+              "relation": "transacted_at",
+              "weight": 1,
+              "sample_txn_ids": [
+                "txn_001781"
+              ]
+            },
+            {
+              "source": "acct_0300",
+              "target": "mcht_077",
+              "relation": "transacted_at",
+              "weight": 1,
+              "sample_txn_ids": [
+                "txn_003038"
+              ]
+            },
+            {
+              "source": "acct_0300",
+              "target": "mcht_079",
+              "relation": "transacted_at",
+              "weight": 1,
+              "sample_txn_ids": [
+                "txn_002101"
+              ]
+            },
+            {
+              "source": "acct_0300",
+              "target": "mcht_084",
+              "relation": "transacted_at",
+              "weight": 1,
+              "sample_txn_ids": [
+                "txn_001105"
+              ]
+            },
+            {
+              "source": "mcht_042",
+              "target": "acct_0000",
+              "relation": "transacted_at",
+              "weight": 1,
+              "sample_txn_ids": [
+                "txn_000350"
+              ]
+            },
+            {
+              "source": "mcht_042",
+              "target": "acct_0004",
+              "relation": "transacted_at",
+              "weight": 2,
+              "sample_txn_ids": [
+                "txn_005050",
+                "txn_000322"
+              ]
+            },
+            {
+              "source": "mcht_042",
+              "target": "acct_0008",
+              "relation": "transacted_at",
+              "weight": 1,
+              "sample_txn_ids": [
+                "txn_001687"
+              ]
+            },
+            {
+              "source": "mcht_042",
+              "target": "acct_0013",
+              "relation": "transacted_at",
+              "weight": 1,
+              "sample_txn_ids": [
+                "txn_001846"
+              ]
+            },
+            {
+              "source": "mcht_042",
+              "target": "acct_0015",
+              "relation": "transacted_at",
+              "weight": 1,
+              "sample_txn_ids": [
+                "txn_002208"
+              ]
+            }
+          ]
+        },
+        "policy_evidence": {
+          "hits": [
+            {
+              "case_id": "case_vel_06",
+              "score": 0.8229,
+              "title": "High-velocity card testing spike (case_vel_06)",
+              "policy_ref": "POLICY-VEL-01: Hold rapid-fire authorization bursts (>=5 txns/4h on new device) for automated risk review.",
+              "entities": [
+                "acct_0300",
+                "mcht_042",
+                "dev_0000"
+              ],
+              "sample_txn_ids": [
+                "txn_005550",
+                "txn_005551",
+                "txn_005552",
+                "txn_005553",
+                "txn_005554",
+                "txn_005555"
+              ]
+            },
+            {
+              "case_id": "case_vel_08",
+              "score": 0.4832,
+              "title": "High-velocity card testing spike (case_vel_08)",
+              "policy_ref": "POLICY-VEL-01: Hold rapid-fire authorization bursts (>=5 txns/4h on new device) for automated risk review.",
+              "entities": [
+                "acct_0070",
+                "mcht_025",
+                "dev_0145"
+              ],
+              "sample_txn_ids": [
+                "txn_005568",
+                "txn_005569",
+                "txn_005570",
+                "txn_005571",
+                "txn_005572",
+                "txn_005573"
+              ]
+            }
+          ],
+          "expanded_entity_count": 35
+        }
+      },
+      "grounding_passed": true,
+      "ungrounded_ids": []
+    }
+  },
+  "plots": [
+    "artifacts\\plots\\model_ablation.png",
+    "artifacts\\plots\\graphrag_ablation.png",
+    "artifacts\\plots\\fairness_fpr.png"
+  ]
+}
