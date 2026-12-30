@@ -79,3 +79,13 @@ Run: `python -m payguard_graph.cli run --out-dir artifacts_ieee_full --ieee-csv 
 - **Agent Grounding Audit:** `40/40` top-risk test investigations passed grounding verification (`0` ungrounded entity/txn IDs).
 - **Plots:** `artifacts_ieee_full/plots/model_ablation.png`, `artifacts_ieee_full/plots/fairness_fpr.png`.
 - **GraphRAG Memo Ablation:** Raw IEEE-CIS CSVs contain no memo text column, so the GraphRAG-vs-TF-IDF retrieval suite runs on the synthetic memo corpus (`artifacts/results.json`).
+
+### Official Kaggle Late Submission (`scripts/make_kaggle_submission.py`)
+
+Trained Inductive `GraphSAGE` on an 85/15 chronological split of all `590,540` train rows (using **only the 17 causal SQL features + sparse entity graph**, excluding the ~400 anonymized `V`/`C`/`M` columns) and scored all `506,691` test rows:
+
+| Evaluation | ROC-AUC |
+|---|---|
+| Local Chronological Holdout Val (15% of train) | `0.8013` *(PR-AUC `0.1590`)* |
+| **Kaggle Public Leaderboard (late submission)** | **`0.833761`** |
+| **Kaggle Private Leaderboard (late submission)** | **`0.786601`** |

@@ -16,3 +16,4 @@ data/raw/*.zip
 .env
 .venv/
 artifacts/checkpoints/*.pt
+artifacts_ieee_full/submission.csv
