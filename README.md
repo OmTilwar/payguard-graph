@@ -80,12 +80,18 @@ Run: `python -m payguard_graph.cli run --out-dir artifacts_ieee_full --ieee-csv 
 - **Plots:** `artifacts_ieee_full/plots/model_ablation.png`, `artifacts_ieee_full/plots/fairness_fpr.png`.
 - **GraphRAG Memo Ablation:** Raw IEEE-CIS CSVs contain no memo text column, so the GraphRAG-vs-TF-IDF retrieval suite runs on the synthetic memo corpus (`artifacts/results.json`).
 
-### Official Kaggle Late Submission (`scripts/make_kaggle_submission.py`)
+### Official Kaggle Late Submissions (`ieee-fraud-detection`, `506,691` test rows)
 
-Trained Inductive `GraphSAGE` on an 85/15 chronological split of all `590,540` train rows (using **only the 17 causal SQL features + sparse entity graph**, excluding the ~400 anonymized `V`/`C`/`M` columns) and scored all `506,691` test rows:
+| Version | Pipeline | Local Val ROC-AUC | Kaggle Public ROC-AUC | Kaggle Private ROC-AUC |
+|---|---|---|---|---|
+| v1 (`scripts/make_kaggle_submission.py`) | Inductive `GraphSAGE` + 17 causal SQL features (no `V`/`C`/`M` cols) | `0.8013` *(15% time holdout)* | `0.833761` | `0.786601` |
+| **v2 (`scripts/train_ieee_lgbm_graph.py`)** | **6-fold `GroupKFold(DT_M)` `LightGBM` (`490` features: raw + `D_n` + `uid` + freq/agg) blended with `LightGBM + GraphSAGE` (`+49` graph feats)** | **`0.92854` OOF** *(PR-AUC `0.67261`)* | **`0.935284` (`+0.1015`)** | **`0.898286` (`+0.1117`)** |
 
-| Evaluation | ROC-AUC |
-|---|---|
-| Local Chronological Holdout Val (15% of train) | `0.8013` *(PR-AUC `0.1590`)* |
-| **Kaggle Public Leaderboard (late submission)** | **`0.833761`** |
-| **Kaggle Private Leaderboard (late submission)** | **`0.786601`** |
+**v2 Future-Month Holdout Ablation (`Month 17`: `89,326` rows, `3,114` frauds, labels strictly `< 17`):**
+* Standalone `GraphSAGE`: `0.78828` ROC-AUC
+* Pure `LightGBM` (`490` features): `0.92720` ROC-AUC (`0.63306` PR-AUC)
+* **`LightGBM + GraphSAGE` (`490 + 49` features):** **`0.93044` ROC-AUC (`+0.00324`)** — `sage_48` (GraphSAGE risk score) ranked **#4 most important feature by gain (`90,593`)**, behind only `uid`, `card1_addr1`, and `V258`.
+* Holdout blend (`0.25` pure + `0.75` GraphSAGE-LGB): **`0.93089` ROC-AUC (`+0.00369`)**.
+* **Plot:** `artifacts_ieee_v2/plots/v2_ablation.png`.
+
+*Note: All scores are post-deadline Kaggle Late Submissions (no medal/rank claimed). `uid` and `card1_addr1` are treated as high-cardinality categoricals; dropping raw ID categoricals in favor of pure out-of-fold target/frequency encodings is the natural v3 step to shrink the Public→Private temporal drift gap (`0.9353 → 0.8983`).*

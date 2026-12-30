@@ -1,0 +1,50 @@
+{
+  "feature_count_tabular": 490,
+  "feature_count_graphsage": 49,
+  "future_month_holdout": {
+    "val_month": 17,
+    "val_rows": 89326,
+    "graphsage_only_roc_auc": 0.78828,
+    "pure_lightgbm_roc_auc": 0.9272,
+    "pure_lightgbm_pr_auc": 0.63306,
+    "lightgbm_plus_graphsage_roc_auc": 0.93044,
+    "lightgbm_plus_graphsage_pr_auc": 0.63003,
+    "delta_roc_auc": 0.00324,
+    "delta_pr_auc": -0.00302,
+    "best_blend_roc_auc": 0.93089,
+    "best_blend_w_graph": 0.75
+  },
+  "groupkfold_by_month": {
+    "n_folds": 6,
+    "fold_aucs": [
+      0.89863,
+      0.93984,
+      0.937,
+      0.9272,
+      0.94322,
+      0.95599
+    ],
+    "oof_roc_auc": 0.92854,
+    "oof_pr_auc": 0.67261,
+    "final_blend_w_sage_lgb": 0.25
+  },
+  "top_15_features_gain": {
+    "uid": 196935.8,
+    "card1_addr1": 129122.1,
+    "V258": 95516.1,
+    "sage_48": 90592.9,
+    "card1_addr1_P_emaildomain": 77987.3,
+    "C1": 38002.5,
+    "C14": 32357.3,
+    "DeviceInfo": 20037.6,
+    "C13_uid_mean": 19600.4,
+    "C13": 19416.2,
+    "C11": 17455.2,
+    "V257": 17385.5,
+    "C13_uid_std": 16862.9,
+    "D1n": 15536.5,
+    "C8": 13657.2
+  },
+  "submission_path": "C:\\Users\\omtil\\OneDrive\\Desktop\\Resume_Builder\\projects\\payguard-graph\\artifacts_ieee_v2\\submission_v2.csv",
+  "elapsed_sec": 496.8
+}
